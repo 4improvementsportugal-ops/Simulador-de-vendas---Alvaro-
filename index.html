@@ -4,20 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diagnóstico de Venda | Álvaro Vasconcelos</title>
-  <meta name="description" content="Descubra em 3 minutos em quanto tempo pode vender a sua casa e o que está a travar a venda.">
+  <meta name="description" content="Descubra quanto vale a sua casa e em quanto tempo consegue vendê-la. Diagnóstico gratuito e resultado imediato.">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- ────────────────────────────────────────────────────────
-       META PIXEL — carregamento condicionado (BLOCO 3)
-       Nunca carrega sozinho: só após consentimento explícito.
-       ──────────────────────────────────────────────────────── -->
   <script>
-    var PIXEL_ID            = 'AQUI_PIXEL_ID';          /* ← preencher no BLOCO 1 */
-    var WEBHOOK_URL         = '';                         /* ← preencher no BLOCO 1 */
+    var PIXEL_ID            = 'AQUI_PIXEL_ID';
+    var WEBHOOK_URL         = '';
     var PIXEL_ATIVO         = PIXEL_ID.indexOf('AQUI') === -1;
     var CHAVE_UNICA         = 'diag_alvarovasc';
     var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
@@ -45,33 +40,22 @@
   </script>
 
   <style>
-    /* ════════════════════════════════════════════════════════
-       VARIÁVEIS E RESET
-       ════════════════════════════════════════════════════════ */
     :root {
-      --gold:    #d2a367;
-      --fundo:   #f1f1f1;
-      --texto:   #1c1a18;
-      --suave:   #6b6560;
-      --branco:  #ffffff;
-      --erro:    #c0392b;
-      --f-ser:   'Fraunces', Georgia, serif;
-      --f-san:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --raio:    10px;
+      --gold:   #d2a367;
+      --fundo:  #f1f1f1;
+      --texto:  #1c1a18;
+      --suave:  #6b6560;
+      --branco: #ffffff;
+      --erro:   #c0392b;
+      --f-pri:  'Space Grotesk', system-ui, sans-serif;
+      --f-san:  'Inter', system-ui, sans-serif;
+      --raio:   10px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body {
-      font-family: var(--f-san);
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.6;
-      min-height: 100svh;
-    }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--f-san); background: var(--fundo); color: var(--texto); line-height: 1.6; min-height: 100svh; }
 
-    /* ════════════════════════════════════════════════════════
-       BANNER DE COOKIES (obrigatório — ePrivacy)
-       ════════════════════════════════════════════════════════ */
+    /* ════ COOKIE BANNER ════ */
     .bk {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
       background: #1c1a18; color: #fff;
@@ -91,150 +75,107 @@
       font-family: var(--f-san); font-size: .85rem; cursor: pointer;
     }
 
-    /* ════════════════════════════════════════════════════════
-       HERO — split editorial
-       ════════════════════════════════════════════════════════ */
-    .hero { position: relative; background: var(--fundo); overflow: hidden; }
+    /* ════ HERO — centralizado, sem imagem ════ */
+    .hero {
+      background: var(--branco);
+      padding: 80px 24px 88px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    /* Monograma decorativo em marca d'água */
     .hero::before {
-      content: ''; position: absolute; top: -130px; left: -130px;
-      width: 500px; height: 500px; pointer-events: none;
-      background: radial-gradient(circle, rgba(210,163,103,.12) 0%, transparent 68%);
+      content: 'AV';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--f-pri); font-size: 30vw; font-weight: 700;
+      color: rgba(210,163,103,.04);
+      pointer-events: none; user-select: none; white-space: nowrap;
+      letter-spacing: -.04em; line-height: 1;
     }
-    .hero::after {
-      content: ''; position: absolute; bottom: -90px; right: -90px;
-      width: 380px; height: 380px; pointer-events: none;
-      background: radial-gradient(circle, rgba(210,163,103,.08) 0%, transparent 70%);
-    }
-    .hero-in {
-      max-width: 1100px; margin: 0 auto;
-      padding: 56px 32px 64px;
-      display: flex; align-items: center; gap: 56px;
-      position: relative; z-index: 1;
-    }
-    /* ── Texto ── */
-    .hero-txt { flex: 1; min-width: 0; }
+    .hero-in { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+
     .logo {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 36px;
     }
     .logo-sig {
-      width: 42px; height: 42px; border-radius: 8px;
+      width: 40px; height: 40px; border-radius: 8px;
       background: var(--gold); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--f-ser); font-size: .95rem; font-weight: 600;
-      flex-shrink: 0;
+      font-family: var(--f-pri); font-size: .88rem; font-weight: 700; flex-shrink: 0;
     }
-    .logo-nm {
-      font-family: var(--f-ser); font-size: .95rem; font-weight: 600;
-      letter-spacing: .01em;
-    }
+    .logo-nm { font-family: var(--f-pri); font-size: .92rem; font-weight: 600; letter-spacing: -.01em; }
+
     .hero-tag {
-      display: inline-block; margin-bottom: 16px;
-      background: rgba(210,163,103,.12); color: var(--gold);
-      font-size: .74rem; font-weight: 700; letter-spacing: .09em;
-      text-transform: uppercase; padding: 5px 14px; border-radius: 40px;
+      display: inline-block; margin-bottom: 22px;
+      background: rgba(210,163,103,.1); color: var(--gold);
+      font-family: var(--f-san); font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 40px;
     }
     .hero-h1 {
-      font-family: var(--f-ser);
-      font-size: clamp(32px, 4vw, 54px);
-      font-weight: 700; line-height: 1.08;
-      letter-spacing: -.026em; text-wrap: balance;
-      margin-bottom: 18px;
-    }
-    .hero-h1 em {
-      display: block; font-style: italic; font-weight: 600;
-      color: var(--gold); font-size: .72em; margin-top: 6px;
+      font-family: var(--f-pri);
+      font-size: clamp(28px, 5.5vw, 52px);
+      font-weight: 700; line-height: 1.1; letter-spacing: -.03em;
+      text-wrap: balance; margin-bottom: 20px;
     }
     .hero-sub {
-      font-size: clamp(.93rem, 1.2vw, 1.08rem);
-      color: var(--suave); line-height: 1.65;
-      margin-bottom: 28px; max-width: 500px;
+      font-size: clamp(.93rem, 1.5vw, 1.05rem); color: var(--suave);
+      line-height: 1.7; margin-bottom: 34px;
     }
     .hero-btn {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--gold); color: #fff;
-      border: none; cursor: pointer; text-decoration: none;
-      font-family: var(--f-san); font-size: 1rem; font-weight: 600;
-      padding: 15px 30px; border-radius: 8px;
-      box-shadow: 0 4px 16px rgba(210,163,103,.38);
-      transition: transform .16s, box-shadow .16s;
+      border: none; cursor: pointer;
+      font-family: var(--f-pri); font-size: 1rem; font-weight: 600;
+      padding: 16px 34px; border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(210,163,103,.35);
+      transition: transform .15s, box-shadow .15s; letter-spacing: -.01em;
     }
-    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(210,163,103,.48); }
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(210,163,103,.45); }
     .hero-selos {
-      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin-top: 24px;
     }
     .hero-selos span {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: .78rem; color: var(--suave);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .8rem; color: var(--suave); font-family: var(--f-san);
     }
     .hero-selos span::before { content: '✓'; color: var(--gold); font-weight: 700; }
-    /* ── Foto ── */
-    .hero-foto { flex: 0 0 410px; position: relative; }
-    .hero-img {
-      width: 100%; aspect-ratio: 4/3; object-fit: cover;
-      border-radius: 16px; display: block;
-    }
-    .hero-stat {
-      position: absolute; left: -34px; bottom: 28px;
-      background: var(--branco); border-radius: 12px;
-      padding: 14px 20px;
-      box-shadow: 0 8px 28px rgba(0,0,0,.12);
-      min-width: 175px;
-    }
-    .hero-stat-label {
-      font-size: .68rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
-    }
-    .hero-stat-val {
-      font-family: var(--f-ser); font-size: .95rem; font-weight: 600;
-      color: var(--texto); line-height: 1.3;
-    }
 
-    /* ════════════════════════════════════════════════════════
-       QUIZ
-       ════════════════════════════════════════════════════════ */
-    .qw { max-width: 660px; margin: 0 auto; padding: 0 20px 80px; }
+    /* ════ QUIZ ════ */
+    .qw { max-width: 660px; margin: 0 auto; padding: 0 20px 100px; }
     .qbrand {
       display: flex; align-items: center; gap: 10px;
-      padding: 20px 0 18px;
-      border-bottom: 1px solid rgba(0,0,0,.07);
-      margin-bottom: 30px;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid rgba(0,0,0,.07); margin-bottom: 28px;
     }
-    .qbrand .logo-sig { width: 34px; height: 34px; font-size: .8rem; }
-    .qbrand .logo-nm  { font-size: .88rem; }
+    .qbrand .logo-sig { width: 34px; height: 34px; font-size: .78rem; }
+    .qbrand .logo-nm  { font-size: .86rem; }
 
-    /* Progresso */
-    .prog-t { margin-bottom: 30px; }
+    /* Barra de progresso */
+    .prog-t { margin-bottom: 28px; }
     .prog-meta {
       display: flex; justify-content: space-between;
-      font-size: .8rem; font-weight: 500; color: var(--suave); margin-bottom: 8px;
+      font-size: .78rem; font-weight: 500; color: var(--suave); margin-bottom: 7px;
     }
-    .prog-fd {
-      height: 4px; background: rgba(0,0,0,.08); border-radius: 4px; overflow: hidden;
-    }
-    .prog-b {
-      height: 100%; background: var(--gold); border-radius: 4px;
-      transition: width .4s ease;
-    }
+    .prog-fd { height: 4px; background: rgba(0,0,0,.08); border-radius: 4px; overflow: hidden; }
+    .prog-b  { height: 100%; background: var(--gold); border-radius: 4px; transition: width .4s ease; }
 
     /* Passos */
     .passo { display: none; animation: fs .3s ease; }
     .passo.at { display: block; }
-    @keyframes fs {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fs { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .passo-h {
-      font-family: var(--f-ser); font-size: 1.35rem; font-weight: 600;
-      margin-bottom: 24px; line-height: 1.25;
+      font-family: var(--f-pri); font-size: 1.28rem; font-weight: 600;
+      margin-bottom: 22px; line-height: 1.3; letter-spacing: -.02em;
     }
 
     /* Campo */
     .c { margin-bottom: 20px; }
     .c.esc { display: none !important; }
-    .c > label {
-      display: block; font-size: .875rem; font-weight: 600; margin-bottom: 8px;
-    }
-    .c input, .c select {
+    .c > label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 8px; font-family: var(--f-san); }
+
+    /* ── CORREÇÃO CRÍTICA: excluir checkboxes do estilo de inputs ── */
+    .c input:not([type="checkbox"]), .c select {
       width: 100%; padding: 12px 14px;
       font-family: var(--f-san); font-size: 1rem; color: var(--texto);
       background: var(--branco);
@@ -242,108 +183,88 @@
       outline: none; transition: border-color .2s;
       -webkit-appearance: none; appearance: none;
     }
-    .c input:focus, .c select:focus { border-color: var(--gold); }
-    .c.er input, .c.er select { border-color: var(--erro); background: rgba(192,57,43,.03); }
+    .c input:not([type="checkbox"]):focus, .c select:focus { border-color: var(--gold); }
+    .c.er input:not([type="checkbox"]), .c.er select { border-color: var(--erro); background: rgba(192,57,43,.03); }
     .sw { position: relative; }
-    .sw::after {
-      content: '▾'; position: absolute; right: 13px; top: 50%;
-      transform: translateY(-50%); color: var(--suave); pointer-events: none;
-    }
+    .sw::after { content: '▾'; position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--suave); pointer-events: none; }
     .c-err { display: none; font-size: .76rem; color: var(--erro); font-weight: 500; margin-top: 5px; }
     .c.er .c-err { display: block; }
 
-    /* Grelha de botões */
+    /* Botões grelha */
     .gr { display: grid; gap: 9px; }
     .gr.c2 { grid-template-columns: repeat(2,1fr); }
     .gr.c4 { grid-template-columns: repeat(4,1fr); }
     .ob {
-      padding: 11px 8px; border: 2px solid rgba(0,0,0,.1); border-radius: 8px;
+      padding: 12px 8px; border: 2px solid rgba(0,0,0,.1); border-radius: 8px;
       background: var(--branco); font-family: var(--f-san);
       font-size: .875rem; font-weight: 500; color: var(--texto);
       cursor: pointer; text-align: center;
-      transition: border-color .15s, background .15s;
-      user-select: none; line-height: 1.35;
+      transition: border-color .15s, background .15s; user-select: none; line-height: 1.35;
     }
     .ob:hover { border-color: var(--gold); }
-    .ob.sl { border-color: var(--gold); background: rgba(210,163,103,.09); }
+    .ob.sl    { border-color: var(--gold); background: rgba(210,163,103,.09); }
     .c.er .gr { outline: 2px solid var(--erro); border-radius: 9px; padding: 2px; }
 
     /* Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 9px; }
     .chip {
-      padding: 8px 15px; border: 2px solid rgba(0,0,0,.1); border-radius: 40px;
+      padding: 9px 16px; border: 2px solid rgba(0,0,0,.1); border-radius: 40px;
       background: var(--branco); font-family: var(--f-san);
       font-size: .855rem; font-weight: 500; color: var(--texto);
-      cursor: pointer; transition: border-color .15s, background .15s;
-      user-select: none;
+      cursor: pointer; transition: border-color .15s, background .15s; user-select: none;
     }
     .chip:hover { border-color: var(--gold); }
-    .chip.sl { border-color: var(--gold); background: rgba(210,163,103,.1); }
+    .chip.sl    { border-color: var(--gold); background: rgba(210,163,103,.1); }
     .c.er .chips { outline: 2px solid var(--erro); border-radius: 9px; padding: 4px; }
 
-    /* Checkbox */
-    .cb-l { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; }
-    .cb-l input[type="checkbox"] {
-      width: 20px; height: 20px; min-width: 20px;
-      accent-color: var(--gold); margin-top: 2px; cursor: pointer;
+    /* Checkbox — área clicável grande e estilizada */
+    .cb-wrap {
+      display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+      padding: 14px 16px;
+      background: var(--branco); border: 2px solid rgba(0,0,0,.1); border-radius: 8px;
+      transition: border-color .15s;
     }
-    .cb-l span { font-size: .875rem; color: var(--suave); line-height: 1.5; }
-    .c.er .cb-l span { color: var(--erro); }
+    .cb-wrap:hover { border-color: rgba(210,163,103,.5); }
+    .c.er .cb-wrap { border-color: var(--erro); background: rgba(192,57,43,.03); }
+    .cb-wrap input[type="checkbox"] {
+      width: 20px; height: 20px; min-width: 20px;
+      accent-color: var(--gold); cursor: pointer; flex-shrink: 0; margin-top: 2px;
+    }
+    .cb-wrap span { font-size: .875rem; color: var(--suave); line-height: 1.5; }
+    .c.er .cb-wrap span { color: var(--erro); }
 
     /* Navegação */
     .qnav { display: flex; gap: 11px; margin-top: 28px; }
     .btn-v {
       padding: 12px 22px; border: 2px solid rgba(0,0,0,.12); border-radius: 8px;
-      background: transparent; font-family: var(--f-san);
-      font-size: .93rem; font-weight: 500; color: var(--suave);
-      cursor: pointer; transition: border-color .15s;
+      background: transparent; font-family: var(--f-san); font-size: .93rem; font-weight: 500;
+      color: var(--suave); cursor: pointer; transition: border-color .15s;
     }
     .btn-v:hover { border-color: var(--gold); }
     .btn-c {
-      flex: 1; padding: 13px 22px; border: none; border-radius: 8px;
-      background: var(--gold); font-family: var(--f-san);
-      font-size: .97rem; font-weight: 600; color: #fff;
-      cursor: pointer;
+      flex: 1; padding: 14px 22px; border: none; border-radius: 8px;
+      background: var(--gold); font-family: var(--f-pri); font-size: .97rem; font-weight: 600;
+      color: #fff; cursor: pointer; letter-spacing: -.01em;
       box-shadow: 0 4px 12px rgba(210,163,103,.3);
       transition: transform .15s, box-shadow .15s;
     }
-    .btn-c:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(210,163,103,.4); }
+    .btn-c:hover    { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(210,163,103,.4); }
     .btn-c:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
-    /* ════════════════════════════════════════════════════════
-       RESPONSIVO
-       ════════════════════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .hero-in { flex-direction: column; gap: 0; padding: 0 0 40px; }
-      .hero-foto { order: -1; flex: none; width: 100%; overflow: hidden; border-radius: 0; }
-      .hero-img {
-        width: 100%; height: 34svh; max-height: 34svh;
-        aspect-ratio: auto; border-radius: 0;
-      }
-      @media (max-height: 700px) { .hero-img { height: 26svh; max-height: 26svh; } }
-      .hero-stat {
-        left: 10px; bottom: 10px; right: auto;
-        background: rgba(255,255,255,.88);
-        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        min-width: 0; padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.12);
-      }
-      .hero-txt { padding: 26px 20px 0; }
-      .logo { padding: 20px 20px 0; margin-bottom: 0; }
-      .hero-h1 { font-size: clamp(27px, 7.4vw, 52px); line-height: 1.1; letter-spacing: -.026em; text-wrap: balance; }
-      .hero-sub { max-width: 100%; }
-    }
+    /* Responsivo */
     @media (max-width: 520px) {
       .gr.c4 { grid-template-columns: repeat(2,1fr); }
-      .qnav { flex-direction: column; }
+      .qnav  { flex-direction: column; }
       .btn-v { order: 2; }
+      .hero  { padding: 56px 20px 64px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════════════
+<!-- ══════════════════════════════════════════
      BANNER DE COOKIES
-     ══════════════════════════════════════════════════════════ -->
+     ══════════════════════════════════════════ -->
 <div class="bk" id="bkBanner">
   <p>Utilizamos cookies de publicidade para medir o desempenho das campanhas. Pode aceitar ou recusar a qualquer momento.</p>
   <div class="bk-btns">
@@ -352,85 +273,53 @@
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════
-     HERO
-     ══════════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     HERO — centralizado, sem imagem
+     ══════════════════════════════════════════ -->
 <section class="hero" id="heroSec">
   <div class="hero-in">
-
-    <!-- Texto -->
-    <div class="hero-txt">
-      <div class="logo">
-        <div class="logo-sig">AV</div>
-        <span class="logo-nm">Álvaro Vasconcelos</span>
-      </div>
-      <span class="hero-tag">Diagnóstico gratuito de venda</span>
-      <h1 class="hero-h1">
-        A sua casa está pronta para ir a mercado?
-        <em>Ou vai ficar meses à espera?</em>
-      </h1>
-      <p class="hero-sub">
-        Duas casas iguais, na mesma rua: uma vende em 6 semanas, a outra fica 8 meses.
-        A diferença raramente é o imóvel — é um documento em falta ou um preço mal ancorado.
-        Descubra onde está a sua.
-      </p>
-      <button class="hero-btn" onclick="iniciarQuiz()" aria-label="Começar o diagnóstico de venda">
-        Começar o diagnóstico <span aria-hidden="true">→</span>
-      </button>
-      <div class="hero-selos">
-        <span>3 minutos</span>
-        <span>Sem compromisso</span>
-        <span>Resultado imediato</span>
-      </div>
+    <div class="logo">
+      <div class="logo-sig">AV</div>
+      <span class="logo-nm">Álvaro Vasconcelos</span>
     </div>
-
-    <!-- Foto -->
-    <div class="hero-foto">
-      <img
-        class="hero-img"
-        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=85"
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchpriority="high"
-      >
-      <div class="hero-stat">
-        <div class="hero-stat-label">Diagnóstico</div>
-        <div class="hero-stat-val">Resultado imediato e gratuito</div>
-      </div>
+    <span class="hero-tag">Diagnóstico gratuito · Resultado imediato</span>
+    <h1 class="hero-h1">Descubra o valor real da sua casa antes de a colocar à venda</h1>
+    <p class="hero-sub">A maioria dos proprietários entra no mercado sem saber quanto vale realmente a casa nem o que pode estar a travar a venda. Em três minutos recebe um diagnóstico completo e personalizado.</p>
+    <button class="hero-btn" onclick="iniciarQuiz()">Fazer o diagnóstico <span aria-hidden="true">→</span></button>
+    <div class="hero-selos">
+      <span>3 minutos</span>
+      <span>Sem compromisso</span>
+      <span>100% gratuito</span>
     </div>
-
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════
-     QUIZ
-     ══════════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     QUIZ — 4 PASSOS
+     ══════════════════════════════════════════ -->
 <div id="qWrap" style="display:none;">
 <div class="qw">
 
-  <!-- Marca mínima no quiz -->
   <div class="qbrand">
     <div class="logo-sig">AV</div>
     <span class="logo-nm">Álvaro Vasconcelos</span>
   </div>
 
-  <!-- Barra de progresso -->
   <div class="prog-t">
     <div class="prog-meta">
-      <span id="progTxt">Passo 1 de 5</span>
+      <span id="progTxt">Passo 1 de 4</span>
       <span id="progNm">O imóvel</span>
     </div>
     <div class="prog-fd">
       <div class="prog-b" id="progB"
-        role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"
-        style="width:20%"></div>
+        role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"
+        style="width:25%"></div>
     </div>
   </div>
 
   <!-- ── PASSO 1 — O imóvel ── -->
   <div class="passo at" id="p1">
-    <h2 class="passo-h">Comecemos pelo imóvel</h2>
+    <h2 class="passo-h">O imóvel</h2>
 
     <div class="c" id="cTipo">
       <label>Que tipo de imóvel pretende vender?</label>
@@ -445,7 +334,7 @@
 
     <div class="c" id="cTipol">
       <label>Tipologia</label>
-      <div class="gr c4" role="group" aria-label="Tipologia do imóvel">
+      <div class="gr c4" role="group" aria-label="Tipologia">
         <button type="button" class="ob" data-f="tipologia" data-v="T0/T1">T0/T1</button>
         <button type="button" class="ob" data-f="tipologia" data-v="T2">T2</button>
         <button type="button" class="ob" data-f="tipologia" data-v="T3">T3</button>
@@ -454,31 +343,10 @@
       <div class="c-err">Selecione a tipologia.</div>
     </div>
 
-    <div class="c" id="cArea">
-      <label for="iArea">Área aproximada (m²)</label>
-      <input type="number" id="iArea" min="10" max="5000" placeholder="Ex.: 120" inputmode="numeric">
-      <div class="c-err">Insira uma área entre 10 e 5 000 m².</div>
-    </div>
-
     <div class="c" id="cLoc">
       <label for="iLoc">Localização (concelho e freguesia)</label>
       <input type="text" id="iLoc" placeholder="Ex.: Lisboa, Alvalade" autocomplete="off">
       <div class="c-err">Indique a localização do imóvel.</div>
-    </div>
-
-    <div class="c" id="cAno">
-      <label for="sAno">Ano de construção</label>
-      <div class="sw">
-        <select id="sAno">
-          <option value="">Selecione</option>
-          <option value="Antes de 1980">Antes de 1980</option>
-          <option value="1980 a 2000">1980 a 2000</option>
-          <option value="2001 a 2015">2001 a 2015</option>
-          <option value="Depois de 2015">Depois de 2015</option>
-          <option value="Não sei ao certo">Não sei ao certo</option>
-        </select>
-      </div>
-      <div class="c-err">Selecione o ano de construção.</div>
     </div>
 
     <div class="qnav">
@@ -486,48 +354,27 @@
     </div>
   </div>
 
-  <!-- ── PASSO 2 — Proprietário e documentos ── -->
+  <!-- ── PASSO 2 — Documentos e encargos ── -->
   <div class="passo" id="p2">
-    <h2 class="passo-h">Quem é o proprietário e o que já tem em mãos</h2>
-
-    <div class="c" id="cProp">
-      <label>Situação de titularidade do imóvel</label>
-      <div class="gr c2" role="group" aria-label="Titularidade do imóvel">
-        <button type="button" class="ob" data-f="proprietario" data-v="Só eu">Só eu</button>
-        <button type="button" class="ob" data-f="proprietario" data-v="Eu e o meu cônjuge">Eu e o meu cônjuge</button>
-        <button type="button" class="ob" data-f="proprietario" data-v="É uma herança ou partilha">É uma herança ou partilha</button>
-        <button type="button" class="ob" data-f="proprietario" data-v="Vários proprietários">Vários proprietários</button>
-      </div>
-      <div class="c-err">Selecione a situação de titularidade.</div>
-    </div>
-
-    <div class="c esc" id="cAcordo">
-      <label>Estão todos de acordo em vender?</label>
-      <div class="gr c2" role="group" aria-label="Acordo para venda">
-        <button type="button" class="ob" data-f="acordo" data-v="Sim, está tudo acordado">Sim, está tudo acordado</button>
-        <button type="button" class="ob" data-f="acordo" data-v="Ainda não há acordo entre todos">Ainda não há acordo entre todos</button>
-        <button type="button" class="ob" data-f="acordo" data-v="Não sei / ainda não falámos">Não sei / ainda não falámos</button>
-      </div>
-      <div class="c-err">Indique se existe acordo entre os proprietários.</div>
-    </div>
+    <h2 class="passo-h">Documentos e encargos</h2>
 
     <div class="c" id="cDocs">
-      <label>Que documentos já tem? (pode selecionar vários)</label>
+      <label>Que documentos já tem? (selecione todos)</label>
       <div class="chips" role="group" aria-label="Documentos disponíveis">
         <div class="chip" data-v="Caderneta predial">Caderneta predial</div>
         <div class="chip" data-v="Certidão permanente do registo">Certidão permanente do registo</div>
         <div class="chip" data-v="Licença de utilização">Licença de utilização</div>
         <div class="chip" data-v="Certificado energético">Certificado energético</div>
-        <div class="chip chip-x" data-v="Nenhum destes / não sei">Nenhum destes / não sei</div>
+        <div class="chip chip-x" data-v="Nenhum destes">Nenhum destes</div>
       </div>
-      <div class="c-err">Selecione os documentos que já tem, ou "Nenhum destes".</div>
+      <div class="c-err">Selecione os documentos que já tem ou "Nenhum destes".</div>
     </div>
 
     <div class="c" id="cEnc">
-      <label>O imóvel tem encargos ou limitações?</label>
+      <label>O imóvel tem algum encargo?</label>
       <div class="gr c2" role="group" aria-label="Encargos do imóvel">
         <button type="button" class="ob" data-f="encargos" data-v="Não, está livre">Não, está livre</button>
-        <button type="button" class="ob" data-f="encargos" data-v="Hipoteca — tenho crédito">Hipoteca — tenho crédito</button>
+        <button type="button" class="ob" data-f="encargos" data-v="Hipoteca (crédito habitação)">Hipoteca (crédito habitação)</button>
         <button type="button" class="ob" data-f="encargos" data-v="Penhora ou processo judicial">Penhora ou processo judicial</button>
         <button type="button" class="ob" data-f="encargos" data-v="Usufruto">Usufruto</button>
         <button type="button" class="ob" data-f="encargos" data-v="Não sei">Não sei</button>
@@ -541,75 +388,12 @@
     </div>
   </div>
 
-  <!-- ── PASSO 3 — O preço ── -->
+  <!-- ── PASSO 3 — Contexto da venda ── -->
   <div class="passo" id="p3">
-    <h2 class="passo-h">O preço — e de onde vem esse número</h2>
-
-    <div class="c" id="cValor">
-      <label for="sValor">Qual o valor que pretende obter pela venda?</label>
-      <div class="sw">
-        <select id="sValor">
-          <option value="">Selecione</option>
-          <option value="Até 150.000 €">Até 150 000 €</option>
-          <option value="150 a 250k">150 000 € a 250 000 €</option>
-          <option value="250 a 400k">250 000 € a 400 000 €</option>
-          <option value="400 a 600k">400 000 € a 600 000 €</option>
-          <option value="Mais de 600.000 €">Mais de 600 000 €</option>
-          <option value="Ainda não defini">Ainda não defini</option>
-        </select>
-      </div>
-      <div class="c-err">Selecione um intervalo de valor.</div>
-    </div>
-
-    <div class="c" id="cOrigem">
-      <label>Como chegou a esse valor?</label>
-      <div class="gr c2" role="group" aria-label="Origem do valor pretendido">
-        <button type="button" class="ob" data-f="origemValor" data-v="Fiz uma avaliação profissional">Fiz uma avaliação profissional</button>
-        <button type="button" class="ob" data-f="origemValor" data-v="Vi anúncios de casas parecidas">Vi anúncios de casas parecidas</button>
-        <button type="button" class="ob" data-f="origemValor" data-v="É o valor de que preciso para os meus planos">É o valor de que preciso para os meus planos</button>
-        <button type="button" class="ob" data-f="origemValor" data-v="Sinceramente, não faço ideia">Sinceramente, não faço ideia</button>
-      </div>
-      <div class="c-err">Selecione a origem do valor.</div>
-    </div>
-
-    <div class="c" id="cCapital">
-      <label for="sCapital">Capital ainda em dívida no crédito habitação</label>
-      <div class="sw">
-        <select id="sCapital">
-          <option value="">Selecione</option>
-          <option value="Não tenho crédito — está pago">Não tenho crédito — está pago</option>
-          <option value="Menos de 50k">Menos de 50 000 €</option>
-          <option value="50 a 100k">50 000 € a 100 000 €</option>
-          <option value="100 a 200k">100 000 € a 200 000 €</option>
-          <option value="Mais de 200k">Mais de 200 000 €</option>
-          <option value="Não sei">Não sei</option>
-        </select>
-      </div>
-      <div class="c-err">Selecione a situação do crédito.</div>
-    </div>
-
-    <div class="c" id="cMargem">
-      <label>Tem margem de negociação no preço?</label>
-      <div class="gr c2" role="group" aria-label="Margem de negociação">
-        <button type="button" class="ob" data-f="margem" data-v="Sim, tenho alguma margem">Sim, tenho alguma margem</button>
-        <button type="button" class="ob" data-f="margem" data-v="Pouca — só para fechar negócio">Pouca — só para fechar</button>
-        <button type="button" class="ob" data-f="margem" data-v="Nenhuma, é este valor">Nenhuma, é este valor</button>
-      </div>
-      <div class="c-err">Selecione a sua margem de negociação.</div>
-    </div>
-
-    <div class="qnav">
-      <button type="button" class="btn-v" onclick="re(3)">← Voltar</button>
-      <button type="button" class="btn-c" onclick="av(3)">Continuar →</button>
-    </div>
-  </div>
-
-  <!-- ── PASSO 4 — O seu contexto ── -->
-  <div class="passo" id="p4">
-    <h2 class="passo-h">O seu contexto</h2>
+    <h2 class="passo-h">Contexto da venda</h2>
 
     <div class="c" id="cMotivo">
-      <label>Qual é o motivo da venda?</label>
+      <label>Por que motivo pretende vender?</label>
       <div class="gr c2" role="group" aria-label="Motivo da venda">
         <button type="button" class="ob" data-f="motivo" data-v="Vou mudar de casa">Vou mudar de casa</button>
         <button type="button" class="ob" data-f="motivo" data-v="Recebi uma herança">Recebi uma herança</button>
@@ -622,31 +406,31 @@
     </div>
 
     <div class="c" id="cPrazo">
-      <label>Em quanto tempo quer concluir a venda?</label>
-      <div class="gr c2" role="group" aria-label="Prazo desejado">
+      <label>Com que urgência quer vender?</label>
+      <div class="gr c2" role="group" aria-label="Urgência pretendida">
         <button type="button" class="ob" data-f="prazo" data-v="O mais rápido possível">O mais rápido possível</button>
         <button type="button" class="ob" data-f="prazo" data-v="Até 3 meses">Até 3 meses</button>
         <button type="button" class="ob" data-f="prazo" data-v="3 a 6 meses">3 a 6 meses</button>
         <button type="button" class="ob" data-f="prazo" data-v="Mais de 6 meses">Mais de 6 meses</button>
-        <button type="button" class="ob" data-f="prazo" data-v="Estou só a explorar a ideia">Estou só a explorar a ideia</button>
+        <button type="button" class="ob" data-f="prazo" data-v="Estou só a explorar">Estou só a explorar</button>
       </div>
-      <div class="c-err">Selecione o prazo desejado.</div>
+      <div class="c-err">Selecione a urgência pretendida.</div>
     </div>
 
     <div class="c" id="cOcup">
-      <label>Como está o imóvel neste momento?</label>
+      <label>Estado atual do imóvel</label>
       <div class="gr c2" role="group" aria-label="Ocupação do imóvel">
         <button type="button" class="ob" data-f="ocupacao" data-v="Vivo lá">Vivo lá</button>
         <button type="button" class="ob" data-f="ocupacao" data-v="Está vazio">Está vazio</button>
-        <button type="button" class="ob" data-f="ocupacao" data-v="Está arrendado a inquilinos">Está arrendado a inquilinos</button>
+        <button type="button" class="ob" data-f="ocupacao" data-v="Está arrendado">Está arrendado</button>
         <button type="button" class="ob" data-f="ocupacao" data-v="Uso ocasional">Uso ocasional</button>
       </div>
-      <div class="c-err">Selecione a situação de ocupação.</div>
+      <div class="c-err">Selecione o estado atual do imóvel.</div>
     </div>
 
     <div class="c" id="cMerc">
-      <label>O imóvel já está à venda?</label>
-      <div class="gr c2" role="group" aria-label="Situação no mercado">
+      <label>Já está à venda?</label>
+      <div class="gr c2" role="group" aria-label="Situação de venda">
         <button type="button" class="ob" data-f="mercado" data-v="Não, ainda não">Não, ainda não</button>
         <button type="button" class="ob" data-f="mercado" data-v="Sim, com agência em exclusivo">Sim, com agência em exclusivo</button>
         <button type="button" class="ob" data-f="mercado" data-v="Sim, com agência sem exclusivo">Sim, com agência sem exclusivo</button>
@@ -670,14 +454,14 @@
     </div>
 
     <div class="qnav">
-      <button type="button" class="btn-v" onclick="re(4)">← Voltar</button>
-      <button type="button" class="btn-c" onclick="av(4)">Continuar →</button>
+      <button type="button" class="btn-v" onclick="re(3)">← Voltar</button>
+      <button type="button" class="btn-c" onclick="av(3)">Continuar →</button>
     </div>
   </div>
 
-  <!-- ── PASSO 5 — Contacto ── -->
-  <div class="passo" id="p5">
-    <h2 class="passo-h">Quase lá — os seus dados para receber o diagnóstico</h2>
+  <!-- ── PASSO 4 — Contacto ── -->
+  <div class="passo" id="p4">
+    <h2 class="passo-h">Os seus dados para receber o diagnóstico</h2>
 
     <div class="c" id="cNome">
       <label for="iNome">Nome completo</label>
@@ -697,18 +481,8 @@
       <div class="c-err">Insira um endereço de e-mail válido.</div>
     </div>
 
-    <div class="c" id="cAval">
-      <label>Gostaria de marcar uma avaliação gratuita?</label>
-      <div class="gr c2" role="group" aria-label="Pedido de avaliação">
-        <button type="button" class="ob" data-f="avaliacao" data-v="Sim, quero marcar">Sim, quero marcar</button>
-        <button type="button" class="ob" data-f="avaliacao" data-v="Talvez — primeiro quero saber mais">Primeiro quero ver o diagnóstico</button>
-        <button type="button" class="ob" data-f="avaliacao" data-v="Não, só queria o diagnóstico">Não, só queria o diagnóstico</button>
-      </div>
-      <div class="c-err">Selecione uma opção.</div>
-    </div>
-
     <div class="c" id="cCons">
-      <label class="cb-l">
+      <label class="cb-wrap" for="iCons">
         <input type="checkbox" id="iCons">
         <span>Autorizo a <strong>Álvaro Vasconcelos</strong> a contactar-me sobre o meu diagnóstico de venda.</span>
       </label>
@@ -716,7 +490,7 @@
     </div>
 
     <div class="qnav">
-      <button type="button" class="btn-v" onclick="re(5)">← Voltar</button>
+      <button type="button" class="btn-v" onclick="re(4)">← Voltar</button>
       <button type="button" class="btn-c" id="btnFin" onclick="finalizar()">Ver o meu diagnóstico</button>
     </div>
   </div>
@@ -724,78 +498,68 @@
 </div><!-- /.qw -->
 </div><!-- /#qWrap -->
 
-
-<!-- ══════════════════════════════════════════════════════════
-     JAVASCRIPT
-     ══════════════════════════════════════════════════════════ -->
 <script>
-/* ────────────────────────────────────────────────────
-   ESTADO GLOBAL
-   ──────────────────────────────────────────────────── */
+/* ── ESTADO ─────────────────────────────────────── */
 var A = {
-  tipo:'', tipologia:'', area:'', localizacao:'', ano:'',
-  proprietario:'', acordo:'', documentos:[], encargos:'',
-  valor:'', origemValor:'', capital:'', margem:'',
+  tipo:'', tipologia:'', localizacao:'',
+  documentos:[], encargos:'',
   motivo:'', prazo:'', ocupacao:'', mercado:'', tempoMercado:'',
-  nome:'', tel:'', email:'', avaliacao:'', consentimento:false
+  nome:'', tel:'', email:'', consentimento:false
 };
 var aEnviar = false;
-var NP = ['','O imóvel','Proprietário e documentos','O preço','O seu contexto','Contacto'];
+var NP = ['','O imóvel','Documentos e encargos','Contexto da venda','Contacto'];
 
-/* ── COOKIES ──────────────────────────────────────── */
+/* ── COOKIES ─────────────────────────────────────── */
 (function(){
-  var v;
-  try { v = localStorage.getItem(CHAVE_CONSENTIMENTO); } catch(e){}
-  if(v === 'aceite' || v === 'recusado')
-    document.getElementById('bkBanner').style.display = 'none';
+  var v; try { v = localStorage.getItem(CHAVE_CONSENTIMENTO); } catch(e){}
+  if(v==='aceite'||v==='recusado') document.getElementById('bkBanner').style.display='none';
 })();
 function aceitarCookies(){
   try { localStorage.setItem(CHAVE_CONSENTIMENTO,'aceite'); } catch(e){}
-  document.getElementById('bkBanner').style.display = 'none';
+  document.getElementById('bkBanner').style.display='none';
   carregarPixel();
 }
 function recusarCookies(){
   try { localStorage.setItem(CHAVE_CONSENTIMENTO,'recusado'); } catch(e){}
-  document.getElementById('bkBanner').style.display = 'none';
+  document.getElementById('bkBanner').style.display='none';
 }
 
 /* ── HERO → QUIZ ─────────────────────────────────── */
 function iniciarQuiz(){
-  document.getElementById('heroSec').style.display = 'none';
-  document.getElementById('qWrap').style.display = 'block';
+  document.getElementById('heroSec').style.display='none';
+  document.getElementById('qWrap').style.display='block';
   window.scrollTo(0,0);
 }
 
-/* ── BOTÕES SIMPLES ──────────────────────────────── */
+/* ── BOTÕES ─────────────────────────────────────── */
 document.querySelectorAll('.ob').forEach(function(b){
-  b.addEventListener('click', function(){
-    var f = this.dataset.f, v = this.dataset.v;
+  b.addEventListener('click',function(){
+    var f=this.dataset.f, v=this.dataset.v;
     document.querySelectorAll('.ob[data-f="'+f+'"]').forEach(function(x){ x.classList.remove('sl'); });
     this.classList.add('sl');
-    A[f] = v;
-    var p = this.closest('.c'); if(p) p.classList.remove('er');
+    A[f]=v;
+    var p=this.closest('.c'); if(p) p.classList.remove('er');
     if(f==='tipo') updTipol();
-    if(f==='proprietario') updAcordo();
     if(f==='mercado') updTempo();
   });
 });
 
-/* ── CHIPS ───────────────────────────────────────── */
+/* ── CHIPS ─────────────────────────────────────── */
 document.querySelectorAll('.chip').forEach(function(ch){
-  ch.addEventListener('click', function(){
-    var v = this.dataset.v, excl = this.classList.contains('chip-x');
+  ch.addEventListener('click',function(){
+    var v=this.dataset.v, excl=this.classList.contains('chip-x');
     if(excl){
       document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('sl'); });
-      A.documentos = [v]; this.classList.add('sl');
+      A.documentos=[v]; this.classList.add('sl');
     } else {
-      var xe = document.querySelector('.chip-x');
-      if(xe && xe.classList.contains('sl')){
+      var xe=document.querySelector('.chip-x');
+      if(xe&&xe.classList.contains('sl')){
         xe.classList.remove('sl');
-        A.documentos = A.documentos.filter(function(x){ return x!==xe.dataset.v; });
+        A.documentos=A.documentos.filter(function(x){ return x!==xe.dataset.v; });
       }
       if(this.classList.contains('sl')){
         this.classList.remove('sl');
-        A.documentos = A.documentos.filter(function(x){ return x!==v; });
+        A.documentos=A.documentos.filter(function(x){ return x!==v; });
       } else {
         this.classList.add('sl'); A.documentos.push(v);
       }
@@ -804,16 +568,20 @@ document.querySelectorAll('.chip').forEach(function(ch){
   });
 });
 
-/* ── INPUTS ──────────────────────────────────────── */
+/* ── INPUTS ─────────────────────────────────────── */
 function bi(id,f,cid){ document.getElementById(id).addEventListener('input',function(){ A[f]=this.value; document.getElementById(cid).classList.remove('er'); }); }
 function bs(id,f,cid){ document.getElementById(id).addEventListener('change',function(){ A[f]=this.value; document.getElementById(cid).classList.remove('er'); }); }
-bi('iArea','area','cArea'); bi('iLoc','localizacao','cLoc');
-bs('sAno','ano','cAno'); bs('sValor','valor','cValor');
-bs('sCapital','capital','cCapital'); bs('sTempo','tempoMercado','cTempo');
-bi('iNome','nome','cNome'); bi('iTel','tel','cTel'); bi('iEmail','email','cEmail');
-document.getElementById('iCons').addEventListener('change',function(){ A.consentimento=this.checked; document.getElementById('cCons').classList.remove('er'); });
+bi('iLoc','localizacao','cLoc');
+bs('sTempo','tempoMercado','cTempo');
+bi('iNome','nome','cNome');
+bi('iTel','tel','cTel');
+bi('iEmail','email','cEmail');
+document.getElementById('iCons').addEventListener('change',function(){
+  A.consentimento=this.checked;
+  document.getElementById('cCons').classList.remove('er');
+});
 
-/* ── CONDICIONAIS ────────────────────────────────── */
+/* ── CONDICIONAIS ─────────────────────────────── */
 function updTipol(){
   var c=document.getElementById('cTipol');
   if(A.tipo==='Terreno'){
@@ -821,63 +589,46 @@ function updTipol(){
     document.querySelectorAll('.ob[data-f="tipologia"]').forEach(function(b){ b.classList.remove('sl'); });
   } else { c.classList.remove('esc'); }
 }
-function updAcordo(){
-  var c=document.getElementById('cAcordo');
-  if(A.proprietario==='Só eu'){
-    c.classList.add('esc'); A.acordo='';
-    document.querySelectorAll('.ob[data-f="acordo"]').forEach(function(b){ b.classList.remove('sl'); });
-  } else { c.classList.remove('esc'); }
-}
 function updTempo(){
   var c=document.getElementById('cTempo');
   if(A.mercado==='Não, ainda não'||!A.mercado){
-    c.classList.add('esc'); A.tempoMercado=''; document.getElementById('sTempo').value='';
+    c.classList.add('esc'); A.tempoMercado='';
+    document.getElementById('sTempo').value='';
   } else { c.classList.remove('esc'); }
 }
 
-/* ── VALIDAÇÃO ───────────────────────────────────── */
+/* ── VALIDAÇÃO ─────────────────────────────────── */
 function validar(n){
   var err=[],prim=null;
   function mk(id){ var el=document.getElementById(id); if(el){ el.classList.add('er'); if(!prim) prim=el; } err.push(id); }
   if(n===1){
     if(!A.tipo) mk('cTipo');
     if(A.tipo!=='Terreno'&&!A.tipologia) mk('cTipol');
-    var a=parseFloat(A.area); if(!A.area||isNaN(a)||a<10||a>5000) mk('cArea');
     if(!A.localizacao||A.localizacao.trim().length<2) mk('cLoc');
-    if(!A.ano) mk('cAno');
   }
   if(n===2){
-    if(!A.proprietario) mk('cProp');
-    if(!document.getElementById('cAcordo').classList.contains('esc')&&!A.acordo) mk('cAcordo');
     if(A.documentos.length===0) mk('cDocs');
     if(!A.encargos) mk('cEnc');
   }
   if(n===3){
-    if(!A.valor) mk('cValor');
-    if(!A.origemValor) mk('cOrigem');
-    if(!A.capital) mk('cCapital');
-    if(!A.margem) mk('cMargem');
-  }
-  if(n===4){
     if(!A.motivo) mk('cMotivo');
     if(!A.prazo) mk('cPrazo');
     if(!A.ocupacao) mk('cOcup');
     if(!A.mercado) mk('cMerc');
     if(!document.getElementById('cTempo').classList.contains('esc')&&!A.tempoMercado) mk('cTempo');
   }
-  if(n===5){
+  if(n===4){
     var nm=(A.nome||'').trim();
     if(nm.length<3||nm.indexOf(' ')===-1) mk('cNome');
     var d=(A.tel||'').replace(/\D/g,''); if(d.length<9) mk('cTel');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email||'')) mk('cEmail');
-    if(!A.avaliacao) mk('cAval');
     if(!A.consentimento) mk('cCons');
   }
   if(prim) setTimeout(function(){ prim.scrollIntoView({behavior:'smooth',block:'center'}); },60);
   return err.length===0;
 }
 
-/* ── NAVEGAÇÃO ───────────────────────────────────── */
+/* ── NAVEGAÇÃO ─────────────────────────────────── */
 function av(de){
   if(!validar(de)) return;
   document.getElementById('p'+de).classList.remove('at');
@@ -890,111 +641,93 @@ function re(de){
   prog(de-1); window.scrollTo({top:0,behavior:'smooth'});
 }
 function prog(n){
-  var p=(n/5)*100;
+  var p=(n/4)*100;
   var b=document.getElementById('progB');
   b.style.width=p+'%'; b.setAttribute('aria-valuenow',p);
-  document.getElementById('progTxt').textContent='Passo '+n+' de 5';
+  document.getElementById('progTxt').textContent='Passo '+n+' de 4';
   document.getElementById('progNm').textContent=NP[n];
 }
 
-/* ── MOTOR DE DIAGNÓSTICO (BLOCO 5) ─────────────── */
+/* ── MOTOR DE DIAGNÓSTICO ──────────────────────── */
 function diagnosticar(){
   var docs=A.documentos;
-  var temTodos = docs.indexOf('Nenhum destes / não sei')===-1;
+  var temNenhum=docs.indexOf('Nenhum destes')!==-1;
 
-  /* Eixo 1 — Documentação */
+  /* Eixo 1 — Documentação (peso 0.45) */
   var doc=100;
-  if(temTodos){
-    if(docs.indexOf('Caderneta predial')===-1) doc-=10;
-    if(docs.indexOf('Certidão permanente do registo')===-1) doc-=10;
-    if(docs.indexOf('Licença de utilização')===-1) doc-=15;
-    if(docs.indexOf('Certificado energético')===-1) doc-=25;
-  } else { doc-=60; }
-  if(A.encargos==='Hipoteca — tenho crédito') doc-=5;
-  if(A.encargos==='Penhora ou processo judicial') doc-=30;
-  if(A.encargos==='Usufruto') doc-=20;
-  if(A.encargos==='Não sei') doc-=10;
-  if(A.proprietario==='É uma herança ou partilha') doc-=15;
-  if(A.proprietario==='Vários proprietários') doc-=10;
-  if(A.acordo==='Ainda não há acordo entre todos') doc-=20;
-  if(A.acordo==='Não sei / ainda não falámos') doc-=15;
+  if(temNenhum){ doc-=60; }
+  else {
+    if(docs.indexOf('Caderneta predial')===-1)                  doc-=10;
+    if(docs.indexOf('Certidão permanente do registo')===-1)     doc-=10;
+    if(docs.indexOf('Licença de utilização')===-1)              doc-=15;
+    if(docs.indexOf('Certificado energético')===-1)             doc-=25;
+  }
+  if(A.encargos==='Hipoteca (crédito habitação)')               doc-=5;
+  if(A.encargos==='Penhora ou processo judicial')               doc-=30;
+  if(A.encargos==='Usufruto')                                   doc-=20;
+  if(A.encargos==='Não sei')                                    doc-=10;
   doc=Math.max(0,Math.min(100,doc));
 
-  /* Eixo 2 — Preço vs Mercado */
-  var preco=50;
-  if(A.origemValor==='Fiz uma avaliação profissional') preco=90;
-  else if(A.origemValor==='Vi anúncios de casas parecidas') preco=68;
-  else if(A.origemValor==='Sinceramente, não faço ideia') preco=45;
-  else if(A.origemValor==='É o valor de que preciso para os meus planos') preco=32;
-  if(A.margem==='Sim, tenho alguma margem') preco+=10;
-  if(A.margem==='Nenhuma, é este valor') preco-=15;
-  if(A.valor==='Ainda não defini') preco-=8;
-  if(A.tempoMercado==='3 a 6 meses') preco-=12;
-  if(A.tempoMercado==='Mais de 6 meses') preco-=22;
+  /* Eixo 2 — Prontidão para Vender (peso 0.35) */
+  var preco=70;
+  if(A.prazo==='O mais rápido possível') preco+=15;
+  else if(A.prazo==='Até 3 meses')       preco+=8;
+  else if(A.prazo==='Mais de 6 meses')   preco-=10;
+  else if(A.prazo==='Estou só a explorar') preco-=20;
+  if(A.ocupacao==='Está vazio')          preco+=15;
+  else if(A.ocupacao==='Vivo lá')        preco+=5;
+  else if(A.ocupacao==='Uso ocasional')  preco+=5;
+  else if(A.ocupacao==='Está arrendado') preco-=30;
   preco=Math.max(0,Math.min(100,preco));
 
-  /* Eixo 3 — Estado e Prontidão */
-  var estado=78;
-  if(A.ocupacao==='Está vazio') estado+=15;
-  else if(A.ocupacao==='Vivo lá') estado+=5;
-  else if(A.ocupacao==='Uso ocasional') estado+=5;
-  else if(A.ocupacao==='Está arrendado a inquilinos') estado-=30;
-  if(A.prazo==='O mais rápido possível') estado+=10;
-  else if(A.prazo==='Até 3 meses') estado+=5;
-  else if(A.prazo==='Mais de 6 meses') estado-=10;
-  else if(A.prazo==='Estou só a explorar a ideia') estado-=10;
-  if(A.ano==='Antes de 1980') estado-=15;
-  else if(A.ano==='Depois de 2015') estado+=8;
-  else if(A.ano==='Não sei ao certo') estado-=5;
-  else if(A.ano==='1980 a 2000') estado-=5;
+  /* Eixo 3 — Situação de Mercado (peso 0.20) */
+  var estado=80;
+  if(A.mercado==='Sim, com agência em exclusivo')   estado-=5;
+  else if(A.mercado==='Sim, com agência sem exclusivo') estado-=10;
+  else if(A.mercado==='Sim, por minha conta')       estado-=15;
+  if(A.tempoMercado==='1 a 3 meses')  estado-=10;
+  else if(A.tempoMercado==='3 a 6 meses')  estado-=25;
+  else if(A.tempoMercado==='Mais de 6 meses') estado-=40;
   estado=Math.max(0,Math.min(100,estado));
 
   /* Score global */
-  var global=Math.round(doc*0.35+preco*0.40+estado*0.25);
+  var global=Math.round(doc*0.45+preco*0.35+estado*0.20);
 
   /* Janela de tempo */
   var janela,nota;
-  if(global>=80){ janela='4 a 8 semanas'; nota='A sua casa está pronta a ir a mercado.'; }
-  else if(global>=65){ janela='6 a 10 semanas'; nota='Está quase — faltam ajustes pontuais.'; }
-  else if(global>=50){ janela='2 a 4 meses'; nota='Há pontos a resolver antes de anunciar.'; }
-  else if(global>=35){ janela='4 a 6 meses'; nota='Vários travões vão atrasar a venda.'; }
-  else { janela='Mais de 6 meses'; nota='Sem intervenção, a venda vai arrastar-se.'; }
+  if(global>=80){janela='4 a 8 semanas';nota='A sua casa está bem posicionada para ir a mercado.';}
+  else if(global>=65){janela='6 a 10 semanas';nota='Está quase. Faltam apenas alguns ajustes.';}
+  else if(global>=50){janela='2 a 4 meses';nota='Há pontos importantes a resolver antes de anunciar.';}
+  else if(global>=35){janela='4 a 6 meses';nota='Vários travões vão atrasar significativamente a venda.';}
+  else {janela='Mais de 6 meses';nota='Sem intervenção, a venda vai arrastar-se no tempo.';}
 
-  /* Travões (dinâmicos, máx. 3, por ordem de gravidade) */
+  /* Travões */
   var tv=[];
-  var temCE=temTodos&&docs.indexOf('Certificado energético')!==-1;
-  if(!temCE) tv.push({t:'Falta o certificado energético',e:'É obrigatório por lei para anunciar o imóvel. Sem ele, o anúncio não pode ser publicado em nenhum portal imobiliário.'});
-  if(A.acordo==='Ainda não há acordo entre todos') tv.push({t:'Sem acordo entre os proprietários',e:'A escritura exige a assinatura de todos os titulares. Sem acordo formal, a venda não pode avançar.'});
-  if(A.encargos==='Penhora ou processo judicial') tv.push({t:'Penhora sobre o imóvel',e:'Tem de ser levantada antes da escritura. Exige acompanhamento jurídico com caráter de urgência.'});
-  if(A.ocupacao==='Está arrendado a inquilinos') tv.push({t:'Imóvel arrendado',e:'Reduz significativamente o número de compradores e afeta o preço de venda.'});
-  if(A.origemValor==='É o valor de que preciso para os meus planos') tv.push({t:'Preço ancorado na necessidade',e:'O mercado não paga o que precisamos — paga o que o imóvel vale. Este é o principal motivo pelo qual as casas não vendem.'});
-  if(A.origemValor==='Sinceramente, não faço ideia') tv.push({t:'Não sabe quanto vale o imóvel',e:'Anunciar sem avaliação é um risco: ou perde dinheiro (preço baixo) ou queima o imóvel no mercado (preço alto).'});
-  if(A.tempoMercado==='Mais de 6 meses') tv.push({t:'Demasiado tempo no mercado',e:'Um anúncio com muitos meses cria a perceção de que existe algum problema. Afasta compradores antes mesmo da visita.'});
-  if(A.mercado==='Sim, com agência em exclusivo') tv.push({t:'Contrato de exclusividade ativo',e:'Enquanto o contrato estiver em vigor, não pode trabalhar com outra agência. Aguarde o fim do prazo para reavaliar a estratégia.'});
+  var temCE=!temNenhum&&docs.indexOf('Certificado energético')!==-1;
+  if(!temCE) tv.push({t:'Falta o certificado energético',e:'É obrigatório por lei para publicar o anúncio em qualquer portal imobiliário. Sem ele, a venda não pode avançar.'});
+  if(A.encargos==='Penhora ou processo judicial') tv.push({t:'Penhora sobre o imóvel',e:'Tem de ser levantada antes da escritura. É urgente procurar acompanhamento jurídico.'});
+  if(A.ocupacao==='Está arrendado') tv.push({t:'Imóvel arrendado',e:'Reduz significativamente o número de compradores disponíveis e afeta o preço final de venda.'});
+  if(A.tempoMercado==='Mais de 6 meses') tv.push({t:'Demasiado tempo no mercado',e:'Um anúncio com muitos meses cria a perceção de problema. Afasta compradores antes da visita.'});
   if(A.encargos==='Usufruto') tv.push({t:'Imóvel com usufruto',e:'O usufrutuário tem de consentir na venda. Requer tempo e acompanhamento legal específico.'});
-  var todosD4=['Caderneta predial','Certidão permanente do registo','Licença de utilização','Certificado energético'];
-  var nF=todosD4.filter(function(d){ return !(temTodos&&docs.indexOf(d)!==-1); }).length;
-  if(nF>=3) tv.push({t:'Faltam '+nF+' documentos obrigatórios',e:'Reunir toda a documentação leva semanas. Comece já para não atrasar a venda quando aparecer o comprador certo.'});
-  if(A.prazo==='O mais rápido possível'&&A.margem==='Nenhuma, é este valor') tv.push({t:'Quer vender depressa mas sem ceder no preço',e:'Velocidade e preço máximo raramente coexistem. Terá de escolher qual é a prioridade.'});
   tv=tv.slice(0,3);
 
-  /* Checklist de documentos */
+  /* Checklist docs */
+  var todosD4=['Caderneta predial','Certidão permanente do registo','Licença de utilização','Certificado energético'];
   var ds={};
-  todosD4.forEach(function(d){ ds[d]=temTodos&&docs.indexOf(d)!==-1; });
+  todosD4.forEach(function(d){ ds[d]=!temNenhum&&docs.indexOf(d)!==-1; });
 
-  /* Próximos passos (ordenados pelo caso concreto) */
+  /* Próximos passos */
   var ps=[];
-  if(!ds['Certificado energético']) ps.push({t:'Obtenha o certificado energético',x:'É a peça mais urgente — sem ela não pode anunciar. Contacte um perito qualificado pelo ADENE. O prazo habitual é de 7 a 15 dias úteis.'});
-  if(A.acordo==='Ainda não há acordo entre todos'||A.acordo==='Não sei / ainda não falámos') ps.push({t:'Alinhe todos os proprietários',x:'Antes de mostrar o imóvel ou avançar com documentação, é essencial que todos os titulares estejam formalmente de acordo.'});
-  if(preco<55) ps.push({t:'Faça uma avaliação profissional',x:'Um preço fundamentado vende mais rápido e por mais. Uma avaliação independente é o melhor ponto de partida para uma negociação sólida.'});
-  if(A.ocupacao==='Está arrendado a inquilinos') ps.push({t:'Defina uma estratégia com o inquilino',x:'Negoceie com antecedência: saída voluntária, compensação ou venda com inquilino. Cada opção tem implicações legais e de preço distintas.'});
-  ps.push({t:'Prepare o imóvel para as visitas',x:'Uma apresentação cuidada — limpeza, organização e pequenas reparações — pode representar entre 5% e 15% no preço final. Não subestime este passo.'});
+  if(!ds['Certificado energético']) ps.push({t:'Obtenha o certificado energético',x:'É a peça mais urgente. Sem ela não pode anunciar. Contacte um perito qualificado pelo ADENE. O prazo habitual é de 7 a 15 dias úteis.'});
+  if(preco<55) ps.push({t:'Prepare o imóvel para as visitas',x:'Uma apresentação cuidada pode representar 5 a 15% no preço final. Limpeza, organização e pequenas reparações fazem a diferença.'});
+  if(estado<55&&A.mercado!=='Não, ainda não') ps.push({t:'Reavalie a estratégia de venda',x:'O tempo no mercado está a trabalhar contra si. Uma mudança de abordagem pode ser determinante para fechar negócio.'});
+  ps.push({t:'Solicite uma avaliação profissional',x:'Saber o valor real da sua casa é o ponto de partida de qualquer venda bem-sucedida. Uma avaliação independente é o melhor argumento em qualquer negociação.'});
   ps=ps.slice(0,4);
 
   return {doc:Math.round(doc),preco:Math.round(preco),estado:Math.round(estado),global:global,janela:janela,notaBreve:nota,travoes:tv,docsStatus:ds,passos:ps};
 }
 
-/* ── NORMALIZAR TELEMÓVEL ────────────────────────── */
+/* ── NORMALIZAR TEL ─────────────────────────────── */
 function normTel(v){
   var d=(v||'').replace(/\D/g,'');
   if(!d) return '';
@@ -1003,33 +736,24 @@ function normTel(v){
   return '+'+d;
 }
 
-/* ── WEBHOOK ─────────────────────────────────────── */
+/* ── WEBHOOK ────────────────────────────────────── */
 function envWebhook(tel,first,last,D,eid){
-  var rgpd=temConsentimento()?'Sim':'Não';
-  var todosD=['Caderneta predial','Certidão permanente do registo','Licença de utilização','Certificado energético'];
   var pl={
-    name:A.nome, first_name:first, last_name:last, phone:tel, email:A.email,
-    timestamp:new Date().toISOString(), origem:NOME_ORIGEM,
-    pagina_url:window.location.href, event_id:eid, consentimento_rgpd:rgpd,
-    imovel_tipo:A.tipo, imovel_tipologia:A.tipologia||'N/A',
-    imovel_area:A.area, imovel_localizacao:A.localizacao, imovel_ano:A.ano,
-    titularidade:A.proprietario, acordo_venda:A.acordo||'Não aplicável',
-    documentos_que_tem:A.documentos.join(', '),
-    documentos_em_falta:todosD.filter(function(d){ return !D.docsStatus[d]; }).join(', ')||'Nenhum',
-    encargos:A.encargos, valor_pretendido:A.valor, origem_do_valor:A.origemValor,
-    capital_em_divida:A.capital, flexibilidade_preco:A.margem,
-    motivo_venda:A.motivo, prazo_venda:A.prazo, ocupacao:A.ocupacao,
-    ja_no_mercado:A.mercado, tempo_no_mercado:A.tempoMercado||'Não aplicável',
-    quer_avaliacao:A.avaliacao,
-    score_documentacao:D.doc, score_preco:D.preco, score_estado:D.estado,
-    score_global:D.global, tempo_estimado:D.janela,
-    travoes:D.travoes.map(function(x){ return x.t; }).join(' | '),
-    raw:Object.assign({},A)
+    name:A.nome,first_name:first,last_name:last,phone:tel,email:A.email,
+    timestamp:new Date().toISOString(),origem:NOME_ORIGEM,
+    pagina_url:window.location.href,event_id:eid,
+    imovel_tipo:A.tipo,imovel_tipologia:A.tipologia||'N/A',imovel_localizacao:A.localizacao,
+    documentos_que_tem:A.documentos.join(', '),encargos:A.encargos,
+    motivo_venda:A.motivo,urgencia_venda:A.prazo,
+    estado_imovel:A.ocupacao,ja_no_mercado:A.mercado,tempo_no_mercado:A.tempoMercado||'N/A',
+    score_documentacao:D.doc,score_prontidao:D.preco,score_mercado:D.estado,
+    score_global:D.global,tempo_estimado:D.janela,
+    travoes:D.travoes.map(function(x){ return x.t; }).join(' | ')
   };
-  if(!WEBHOOK_URL){ console.log('[DEMO — Álvaro Vasconcelos] Payload GoHighLevel:', pl); return; }
+  if(!WEBHOOK_URL){ console.log('[DEMO AV] Payload GoHighLevel:',pl); return; }
   fetch(WEBHOOK_URL,{
     method:'POST',
-    headers:{'Content-Type':'application/json'}, /* NUNCA text/plain — BLOCO 3, ERRO Nº4 */
+    headers:{'Content-Type':'application/json'}, /* NUNCA text/plain — BLOCO 3 ERRO Nº4 */
     keepalive:true,
     body:JSON.stringify(pl)
   }).catch(function(e){ console.error('[Webhook]',e); });
@@ -1037,41 +761,36 @@ function envWebhook(tel,first,last,D,eid){
 
 /* ── FINALIZAR — ORDEM SAGRADA (BLOCO 3) ────────── */
 function finalizar(){
-  if(aEnviar) return;                              /* trava duplo clique */
-  if(!validar(5)) return;
-
+  if(aEnviar) return;
+  if(!validar(4)) return;
   aEnviar=true;
   var btn=document.getElementById('btnFin');
-  btn.disabled=true;
-  btn.textContent='A preparar o seu diagnóstico…';
+  btn.disabled=true; btn.textContent='A preparar o seu diagnóstico…';
 
-  var D      = diagnosticar();
-  var tel    = normTel(A.tel);
-  var partes = (A.nome||'').trim().split(/\s+/);
-  var first  = partes[0]||'';
-  var last   = partes.slice(1).join(' ')||'';
-  var eid    = 'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  var D     =diagnosticar();
+  var tel   =normTel(A.tel);
+  var partes=(A.nome||'').trim().split(/\s+/);
+  var first =partes[0]||'';
+  var last  =partes.slice(1).join(' ')||'';
+  var eid   ='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
 
-  /* 1) Guarda PRIMEIRO — resultado.html lê daqui */
+  /* 1) Guarda PRIMEIRO */
   try { sessionStorage.setItem(CHAVE_UNICA,JSON.stringify({A:A,D:D,eventId:eid,ts:Date.now()})); } catch(e){}
 
-  /* 2) Advanced Matching antes do evento (Lead UMA vez, SEM value, SEM currency) */
+  /* 2) Advanced Matching + Lead (UMA vez, SEM value, SEM currency) */
   if(PIXEL_ATIVO&&typeof fbq==='function'){
     fbq('init',PIXEL_ID,{em:A.email,ph:tel,fn:first,ln:last});
-    fbq('track','Lead',{
-      content_name:NOME_ORIGEM,
-      content_category:'Álvaro Vasconcelos'
-    },{eventID:eid});
+    fbq('track','Lead',{content_name:NOME_ORIGEM,content_category:'Álvaro Vasconcelos'},{eventID:eid});
   }
 
-  /* 3) Webhook keepalive (sobrevive ao redirect) */
+  /* 3) Webhook keepalive */
   envWebhook(tel,first,last,D,eid);
 
-  /* 4) SÓ AGORA o redirect — sem este atraso o pixel cancela (ERRO Nº1) */
+  /* 4) Redirect com delay */
   var jaFoi=false;
   var ir=function(){ if(jaFoi) return; jaFoi=true; window.location.href='resultado.html'; };
   setTimeout(ir,800);
-  setTimeout(ir,2500); /* fallback */
+  setTimeout(ir,2500);
 }
 </script>
 
