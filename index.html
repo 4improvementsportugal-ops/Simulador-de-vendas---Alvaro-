@@ -10,6 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script>
+/* Origem do anúncio (Meta): lê ad_id, adset_id, campaign_id e utm_* do endereço e guarda-os durante a visita,
+   para seguirem no webhook. Parâmetros de URL no anúncio: ad_id={{ad.id}}&adset_id={{adset.id}}&campaign_id={{campaign.id}} */
+window.ORIGEM_ANUNCIO = (function(){
+  var CHAVES = ['ad_id','adset_id','campaign_id','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  var guardado = {}, novo = {}, veio = false, r = {};
+  try { guardado = JSON.parse(sessionStorage.getItem('origem_anuncio:Simulador-de-vendas---Alvaro-') || '{}') || {}; } catch(e){}
+  try {
+    var q = new URLSearchParams(window.location.search);
+    CHAVES.forEach(function(k){ var v = (q.get(k) || '').trim().slice(0,200); if (v && v.indexOf('{{') < 0){ novo[k] = v; veio = true; } });
+  } catch(e){}
+  if (veio){ guardado = novo; try { sessionStorage.setItem('origem_anuncio:Simulador-de-vendas---Alvaro-', JSON.stringify(novo)); } catch(e){} }
+  CHAVES.forEach(function(k){ r[k] = String(guardado[k] || ''); });
+  if (!r.ad_id && /^\d{13,20}$/.test(r.utm_content)) r.ad_id = r.utm_content;
+  return r;
+})();
+</script>
   <script>
     var PIXEL_ID            = '2026192608043085';
     var WEBHOOK_URL         = 'https://services.leadconnectorhq.com/hooks/Wls8yayQNehQA2oyIIfh/webhook-trigger/Mzq0oShcfgfODDVREZgX';
@@ -741,7 +758,7 @@ function envWebhook(tel,first,last,D,eid){
   var pl={
     name:A.nome,first_name:first,last_name:last,phone:tel,email:A.email,
     timestamp:new Date().toISOString(),origem:NOME_ORIGEM,
-    pagina_url:window.location.href,event_id:eid,
+    pagina_url:window.location.href,ad_id:ORIGEM_ANUNCIO.ad_id,adset_id:ORIGEM_ANUNCIO.adset_id,campaign_id:ORIGEM_ANUNCIO.campaign_id,utm_source:ORIGEM_ANUNCIO.utm_source,utm_medium:ORIGEM_ANUNCIO.utm_medium,utm_campaign:ORIGEM_ANUNCIO.utm_campaign,utm_content:ORIGEM_ANUNCIO.utm_content,utm_term:ORIGEM_ANUNCIO.utm_term,event_id:eid,
     imovel_tipo:A.tipo,imovel_tipologia:A.tipologia||'N/A',imovel_localizacao:A.localizacao,
     documentos_que_tem:A.documentos.join(', '),encargos:A.encargos,
     motivo_venda:A.motivo,urgencia_venda:A.prazo,
